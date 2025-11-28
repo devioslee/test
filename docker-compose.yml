@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./api
+    container_name: inventory-api
+    restart: unless-stopped
+
+    # API에서 사용할 .env 파일
+    env_file:
+      - ./api/.env
+
+    ports:
+      - "3000:3000"
